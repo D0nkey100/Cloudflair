@@ -1,0 +1,10 @@
+{
+  // thevalley.work. Cloudflare builds and deploys this when "main" changes.
+  "name": "shrill-dew-f00b",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "thevalley.work", "custom_domain": true }],
+  "assets": { "directory": "./public" }
+}

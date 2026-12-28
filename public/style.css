@@ -1,0 +1,75 @@
+/* thevalley.work. Colours come from the mod: the purple of the pulse block, the gold of the prime crystal. */
+:root{--bg:#0e0916;--bg2:#1a1127;--line:#3d2a5c;--text:#efe6fa;--dim:#a892c4;--pulse:#a53cff;--gold:#ffd23f;--paper:#f1e6c8;--ink:#2a1f33;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(1100px 620px at 50% -220px,#3a1466 0,#0000 70%),var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:56px 20px 96px}
+a{color:var(--gold)}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.dim{color:var(--dim)}
+.hero{text-align:center;margin-bottom:40px}
+.kicker{margin:0;color:var(--dim);font:13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}.kicker a{color:inherit;text-decoration:none}.kicker a:hover{color:var(--gold)}
+h1{margin:18px 0 6px;font:700 clamp(84px,22vw,200px)/.9 Georgia,"Iowan Old Style","Times New Roman",serif;letter-spacing:-.04em;color:var(--gold);text-shadow:0 6px 0 #6a1fb5,0 0 60px #a53cff66}
+.small h1{font-size:clamp(52px,11vw,96px);text-shadow:0 4px 0 #6a1fb5,0 0 40px #a53cff66}
+.sub{margin:22px auto 0;max-width:36em;font:italic 22px/1.4 Georgia,"Iowan Old Style",serif;text-wrap:balance}
+.letter{max-width:660px;margin:0 auto 44px;padding:38px 42px 30px;background:var(--paper);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style",serif;border-radius:3px;transform:rotate(-.5deg);box-shadow:0 24px 60px #000a,0 0 0 1px #0002}
+.letter p{margin:0 0 1em}.letter .sig{margin:1.6em 0 0;text-align:right;font-style:italic}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:28px}
+.links a{display:block;padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-weight:600;text-decoration:none;transition:border-color .15s,transform .15s}
+.links a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.links small{display:block;color:var(--pulse);font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:0 0 8px;font-size:15px}
+#dot{width:10px;height:10px;background:var(--dim)}.up #dot{background:#62e08a;box-shadow:0 0 10px #62e08a}.down #dot{background:#e0626a}
+h2{margin:64px 0 20px;font:700 30px/1.2 Georgia,"Iowan Old Style",serif;text-wrap:balance}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.vid{display:block;color:var(--text);text-decoration:none}.vid b{display:block;margin-top:10px;font-weight:600;line-height:1.35}.vid:hover b{color:var(--gold)}
+.thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#000;border:1px solid var(--line)}
+.thumb img,.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.thumb i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#0e0916cc;border:2px solid var(--gold);transition:transform .15s}
+.thumb i::after{content:"";position:absolute;left:22px;top:17px;border:11px solid #0000;border-left:17px solid var(--gold);border-right:0}.vid:hover .thumb i{transform:scale(1.12)}
+.photos{columns:3 260px;column-gap:14px}.photos a{display:block;margin-bottom:14px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.photos img{display:block;width:100%;height:auto}.photos a:hover{border-color:var(--gold)}
+footer{margin-top:72px;text-align:center;font:italic 20px/1.5 Georgia,serif}
+
+/* ---------- the lore book (art from the mod's guide book) */
+.book{--h:min(74vh,700px);margin:0 auto;width:fit-content;max-width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px}
+.tabs button,.turn button{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:6px 6px 0 0;padding:8px 14px;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}
+.tabs button:hover,.turn button:hover:not(:disabled){border-color:var(--gold)}.tabs button[aria-current]{background:#7a1f1c;border-color:var(--gold);color:var(--gold)}
+.spread{--g:calc(var(--h)*.16);position:relative;height:var(--h);width:calc(var(--h)*1.5);max-width:100%;padding:calc(var(--h)*.055) calc(var(--h)*.08);border:calc(var(--h)*.022) solid #5a1512;border-radius:6px;outline:2px solid #c9a24a;outline-offset:-5px;box-shadow:0 30px 70px #000b;
+ background:url(/a/paper_left.webp) left/50% 100% no-repeat,url(/a/paper_right.webp) right/50% 100% no-repeat,var(--paper)}
+.clip{height:100%;overflow-x:auto;overflow-y:hidden}.js .clip{overflow:hidden}
+.flow{height:100%;column-count:2;column-gap:var(--g);column-fill:auto;color:var(--ink);font:16px/1.5 Georgia,"Iowan Old Style",serif;transition:transform .45s cubic-bezier(.6,0,.3,1),opacity .2s}
+.flow.turning{opacity:.25}
+.flow section{break-before:column}.flow section:first-child{break-before:auto}
+.flow h2{display:flex;gap:12px;align-items:baseline;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid #7a1f1c;color:#7a1f1c;font-size:24px}
+.flow h2 span{font:13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:#a0522d}
+.flow ol,.flow ul{margin:0;padding:0;list-style:none}.flow li{break-inside:avoid;padding-bottom:14px}.flow .notes li{padding-left:16px;text-indent:-16px}.flow .notes li::before{content:"\25C6\00a0";color:#7a1f1c}
+.flow h3{margin:0 0 2px;font-size:17px;line-height:1.3}.flow time{display:block;color:#a0522d;font:400 11px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.flow p{margin:0;color:#4a3a52}.flow .fin{display:grid;place-content:center;height:100%;font-style:italic;font-size:22px;text-align:center}
+.turn{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:16px;color:var(--dim);font:14px/1 ui-monospace,Menlo,Consolas,monospace}
+.turn button{border-radius:6px;font-size:20px;padding:8px 18px}.turn button:disabled{opacity:.35;cursor:default}
+@media(max-width:760px){.book{--h:min(72vh,620px);width:100%}.spread{--g:calc(var(--h)*.16);width:100%;padding:28px 26px;background:url(/a/paper_right.webp) center/100% 100% no-repeat,var(--paper)}.flow{column-count:1;font-size:15px}}
+
+/* ---------- things from the mod that wander in. All of it is decoration: none of it can be clicked except the Gromble. */
+.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.fx.top{z-index:5}
+.px{image-rendering:pixelated}
+.peek{position:absolute;width:176px;height:176px;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.peek.l{left:0;transform:translateX(-110%) rotate(8deg)}.peek.l.in{transform:translateX(-40%) rotate(26deg)}
+.peek.r{right:0;transform:translateX(110%) rotate(-8deg)}.peek.r.in{transform:translateX(40%) rotate(-26deg)}
+.pulse{position:absolute;inset:0;background:url(/a/pulse0.png) 0 0/96px 96px;opacity:0;transition:opacity 4s}.pulse.on{opacity:.2}
+.pulse::after{content:"";position:absolute;inset:0;background:url(/a/pulse0.png) 0 0/96px 96px;opacity:0;-webkit-mask:radial-gradient(circle at center,#0000 var(--r0,0%),#000 var(--r1,0%),#0000 var(--r2,0%));mask:radial-gradient(circle at center,#0000 var(--r0,0%),#000 var(--r1,0%),#0000 var(--r2,0%))}
+.pulse.beat::after{opacity:1}.pulse.beat{opacity:.75;transition:opacity .3s}
+.ring{position:absolute;left:50%;top:50%;width:30vmax;height:30vmax;margin:-15vmax;border-radius:50%;border:5px solid var(--pulse);box-shadow:0 0 40px var(--pulse),inset 0 0 40px var(--pulse);opacity:0}
+.sword{position:absolute;left:0;top:0;width:128px;height:128px}
+.ron{position:absolute;left:0;bottom:-6px;width:110px;opacity:.9}.ron img{display:block;width:100%;height:auto}
+.snake{position:absolute;z-index:4;pointer-events:none;overflow:visible}
+#grom{position:fixed;z-index:6;left:18px;bottom:0;width:96px;height:96px;padding:0;border:0;background:none;cursor:pointer;perspective:500px;transform:translateY(110%);transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+#grom.in{transform:translateY(8%)}
+#grom span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 3s ease-in-out}#grom.turn span{transform:rotateY(180deg)}
+#grom img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}#grom img+img{transform:rotateY(180deg)}
+#grom.wig span{animation:wig .4s}
+@keyframes wig{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.scare{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#000;animation:dark 1.5s forwards}
+.scare img{width:min(90vmin,640px);height:auto;animation:boo 1.5s cubic-bezier(.1,.9,.2,1) forwards}
+@keyframes boo{0%{transform:scale(.1)}18%{transform:scale(1.5) rotate(-4deg)}30%{transform:scale(1.35) rotate(4deg)}42%{transform:scale(1.5) rotate(-3deg)}54%{transform:scale(1.4) rotate(3deg)}80%{transform:scale(1.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes dark{0%,80%{opacity:1}100%{opacity:0}}
+@media(max-width:520px){.letter{padding:26px 22px;font-size:17px;transform:none}.sub{font-size:19px}.peek{width:112px;height:112px}.ron{width:80px}#grom{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
