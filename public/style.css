@@ -1,8 +1,9 @@
-/* thevalley.work. A 1999 home page built out of Minecraft menus. Colours live in theme.css. */
+/* thevalley.work. A 1999 home page built out of Minecraft menus. Colours live in theme.css.
+   The background is public/a/grid.png (the TVM grid) and the title bars are public/a/grass.png (the TVM grass). */
 @font-face{font-family:Pix;src:url(/a/pix400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Pix;src:url(/a/pix700.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box}
-html{background:#2a2a2d url(/a/stone.png) 0 0/64px 64px;image-rendering:pixelated}
+html{background:#9c9c9c url(/a/grid.png) 0 0/64px 64px;image-rendering:pixelated}
 body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--outside-text);font:18px/1.45 Pix,"Courier New",monospace;image-rendering:auto}
 main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 14px 60px}
 a{color:#1d4f9f}a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
@@ -26,7 +27,7 @@ h1{margin:0;font:700 150px/0.9 Pix,monospace;letter-spacing:.04em;color:var(--ti
 /* ---------- boxes and buttons */
 .cols{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
 .box{margin-bottom:16px;background:var(--panel);color:var(--ink);border:3px solid #000;box-shadow:inset 3px 3px 0 var(--panel-light),inset -3px -3px 0 var(--panel-dark)}
-.bar{margin:3px 3px 0;padding:6px 10px 5px;background:url(/a/grass.png) 0 0/32px 32px;color:var(--bar-text);font:700 20px/1.2 Pix,monospace;text-shadow:2px 2px 0 #000;border-bottom:3px solid #000}
+.bar{margin:3px 3px 0;padding:6px 10px 5px;background:url(/a/grass.png) 0 0/auto 100% repeat-x;color:var(--bar-text);font:700 20px/1.2 Pix,monospace;text-shadow:2px 2px 0 #000;border-bottom:3px solid #000}
 .bar small{margin-left:8px;font-weight:400;font-size:13px;color:var(--yellow)}
 .in{padding:12px 14px 14px}.in p{margin:0 0 8px}.in p:last-child{margin-bottom:0}
 .btn{display:block;width:100%;padding:8px 10px;background:var(--button);color:var(--button-text);border:2px solid #000;box-shadow:inset 2px 2px 0 #ffffff66,inset -2px -3px 0 #00000066;font:700 17px/1.2 Pix,monospace;text-align:center;text-decoration:none;text-shadow:2px 2px 0 #3f3f3f;cursor:pointer;transition:transform .12s}
@@ -45,8 +46,8 @@ h1{margin:0;font:700 150px/0.9 Pix,monospace;letter-spacing:.04em;color:var(--ti
 .thumb i{position:absolute;left:50%;top:50%;width:44px;height:36px;margin:-18px -22px;background:var(--button);border:2px solid #000;box-shadow:inset 2px 2px 0 #ffffff66,inset -2px -3px 0 #00000066}
 .thumb i::after{content:"";position:absolute;left:15px;top:8px;border:8px solid #0000;border-left:13px solid #fff;border-right:0}.vid:hover .thumb i{background:var(--button-hover)}
 .photos{columns:3 180px;column-gap:10px}.photos a{display:block;margin-bottom:10px;border:2px solid #000}.photos img{display:block;width:100%;height:auto}
-.lead{max-width:36em;margin:0 auto 16px}
-footer{margin-top:36px;text-align:center}footer .dim{color:#9a9a9a}
+.lead{max-width:36em;margin:0 auto 16px;padding:8px 14px;background:#000;color:#fff;border:2px solid var(--panel)}
+footer{margin-top:36px;text-align:center}footer .dim{display:inline-block;padding:4px 10px;background:#000;color:#fff}
 .badge{display:inline-block;margin:3px;padding:4px 8px;background:#000;color:var(--yellow);border:2px solid var(--panel);font-size:13px}
 
 /* ---------- the lore book (paper from the mod's guide book) */

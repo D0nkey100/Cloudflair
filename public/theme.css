@@ -18,7 +18,7 @@
   --paper:#f1e6c8;        /* the letter and the lore book pages */
   --paper-ink:#2a1f33;
   --book:#5a1512;         /* the lore book's cover */
-  --outside-text:#e8e8e8; /* text that sits straight on the stone background */
+  --outside-text:#161616; /* text that sits straight on the grid background */
   --wake:#ffffff;         /* the ripples behind the mouse */
   --pulse-filter:none;    /* recolour the pulse wall, for example: hue-rotate(120deg) */
 }
