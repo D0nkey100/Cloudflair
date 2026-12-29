@@ -39,7 +39,7 @@ async function archive(ctx){
 
 // ---------- pieces of a page
 const box=(title,body,cls)=>'<section class="box '+(cls||'')+'"><h2 class="bar">'+title+'</h2><div class="in">'+body+'</div></section>';
-const card=v=>'<a class="vid tilt" href="https://www.youtube.com/watch?v='+v[0]+'" data-id="'+v[0]+'"><span class="thumb"><img src="/thumb/'+v[0]+'.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></span><b>'+esc(v[1])+'</b></a>';
+const card=v=>'<a class="vid tilt" href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener"><span class="thumb"><img src="/thumb/'+v[0]+'.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></span><b>'+esc(v[1])+'</b></a>';
 const photo=(p,i)=>'<a href="/photo/'+two(i+1)+'.jpg"><img src="/photo/'+two(i+1)+'.jpg" alt="Screenshot from the Valley server" loading="lazy"></a>';
 const link=l=>'<a class="btn tilt" href="'+esc(l[2])+'"><small>'+esc(l[0])+'</small>'+esc(l[1])+'</a>';
 const era=(e,i)=>'<section id="era'+i+'"><h2><span>'+two(i+1)+'</span>'+esc(e[0])+'</h2><ol>'+e[1].map(x=>'<li><h3>'+esc(x[0])+(x[2]?'<time>'+x[2]+'</time>':'')+'</h3><p>'+esc(x[1])+'</p></li>').join('')+'</ol></section>';
@@ -55,7 +55,7 @@ const home=async ctx=>{const arc=await archive(ctx);return[C.title+' \u2014 The 
  (C.songs.length?box('Jukebox','<div id="juke"><p id="song">'+esc(C.songs[0][0])+'</p><div class="row"><button type="button" class="btn" id="jprev" aria-label="Previous song">&lt;&lt;</button><button type="button" class="btn" id="jplay">Play</button><button type="button" class="btn" id="jnext" aria-label="Next song">&gt;&gt;</button></div><input type="range" id="jvol" min="0" max="100" value="40" aria-label="Volume"></div>'):'')+
  '</aside><div class="mainc">'+
  box('A letter','<article class="letter">'+C.letter.map(p=>'<p>'+esc(p)+'</p>').join('')+'<p class="sig">'+C.signature.map(esc).join('<br>')+'</p></article>')+
- box('The Valley Video Archive <small>newest first, updates by itself</small>','<div class="vids">'+arc.map(card).join('')+'</div>')+
+ box('The Valley Video Archive <small>newest first</small>','<div class="vids">'+arc.map(card).join('')+'</div>')+
  box('From the main channel','<div class="vids">'+C.mainVideos.map(card).join('')+'</div>')+
  box('Postcards from the server','<div class="photos">'+PHOTOS.map(photo).join('')+'</div>')+
  '<p class="center"><a class="btn wide tilt" href="/lore">Read the lore so far</a></p>'+
@@ -90,7 +90,7 @@ const status=async e=>{if(!e.MC_HOST)return{};
  try{return{up:true,players:await Promise.race([ping(e.MC_HOST,+e.MC_PORT),new Promise((_,n)=>setTimeout(()=>n(Error('timeout')),5000))])}}catch{return{up:false}}};
 
 
-const SAFE={'content-security-policy':"default-src 'none';script-src 'self';style-src 'self';img-src 'self';font-src 'self';connect-src 'self';media-src 'self';frame-src https://www.youtube-nocookie.com;form-action 'none';base-uri 'none';frame-ancestors 'none'",'x-content-type-options':'nosniff','x-frame-options':'DENY','referrer-policy':'strict-origin-when-cross-origin','strict-transport-security':'max-age=31536000'};
+const SAFE={'content-security-policy':"default-src 'none';script-src 'self';style-src 'self';img-src 'self';font-src 'self';connect-src 'self';media-src 'self';form-action 'none';base-uri 'none';frame-ancestors 'none'",'x-content-type-options':'nosniff','x-frame-options':'DENY','referrer-policy':'strict-origin-when-cross-origin','strict-transport-security':'max-age=31536000'};
 const send=(body,type,code=200,age=0)=>new Response(body,{status:code,headers:{...SAFE,'content-type':type,'cache-control':age?'public, max-age='+age:'no-store'}});
 const CFG=esc(JSON.stringify({peekers:C.peekers,vol:C.grombleVolume,songs:C.songs}));
 const html=([t,b],code)=>send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(t)+'</title><meta name="description" content="A love letter to The Valley: the videos, the server and the lore behind TVM."><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/style.css"></head><body data-cfg="'+CFG+'"><main>'+b+'</main><script src="/tvm.js" defer></script></body></html>','text/html;charset=utf-8',code);

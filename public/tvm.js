@@ -11,12 +11,6 @@ if(say)fetch('/api/status').then(r=>r.json()).then(s=>{
  say.parentNode.classList.add(s.up?'up':s.up===false?'down':'unknown');
  say.textContent=s.up?'Up. '+(s.players?s.players+' online right now.':'Nobody is on right now.'):s.up===false?'Down right now.':'Could not reach the server.'}).catch(()=>{say.textContent='Could not reach the server.'});
 
-// ---------- videos play in place
-document.querySelectorAll('.vid').forEach(a=>a.addEventListener('click',e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
- const f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title=a.querySelector('b').textContent;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;
- a.querySelector('.thumb').replaceChildren(f)}));
-
 // ---------- the jukebox (songs are listed in site.config.js)
 if($('juke')&&cfg.songs&&cfg.songs.length){
  const a=new Audio();let n=0;a.volume=.4;
