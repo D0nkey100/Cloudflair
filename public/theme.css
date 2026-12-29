@@ -1,0 +1,24 @@
+/* ============================================================
+   thevalley.work colours. Change a value, save, and the site
+   rebuilds itself in about a minute. Colours are #RRGGBB.
+   ============================================================ */
+:root{
+  --panel:#c6c6c6;        /* the grey of the boxes, like a Minecraft menu */
+  --panel-light:#ffffff;  /* top and left edge of a box */
+  --panel-dark:#555555;   /* bottom and right edge of a box */
+  --ink:#2b2b2b;          /* text inside boxes */
+  --ink-soft:#555555;     /* quieter text inside boxes */
+  --bar-text:#ffffff;     /* text on the grass title bars */
+  --button:#7d7d7d;       /* buttons */
+  --button-hover:#4f8a3c; /* buttons under the mouse */
+  --button-text:#ffffff;
+  --yellow:#ffff55;       /* the splash line, small labels on buttons, the ticker */
+  --title:#e6e6e6;        /* the big TVM letters */
+  --title-shadow:#3a3a3a;
+  --paper:#f1e6c8;        /* the letter and the lore book pages */
+  --paper-ink:#2a1f33;
+  --book:#5a1512;         /* the lore book's cover */
+  --outside-text:#e8e8e8; /* text that sits straight on the stone background */
+  --wake:#ffffff;         /* the ripples behind the mouse */
+  --pulse-filter:none;    /* recolour the pulse wall, for example: hue-rotate(120deg) */
+}
